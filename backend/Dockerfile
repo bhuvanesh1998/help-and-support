@@ -9,7 +9,7 @@
 # at runtime. Build context = the backend/ directory.
 # ──────────────────────────────────────────────────────────────────────────────
 
-FROM node:24-slim AS build
+FROM node:26-slim AS build
 WORKDIR /app/backend
 
 # Install (incl. dev deps for tsc/tsx + prisma CLI), generate the client, compile.
@@ -21,7 +21,7 @@ RUN npx prisma generate && npm run build   # → dist/
 # ---- Runtime ----
 # Debian-based slim (not Alpine): Playwright/Chromium needs glibc + system libs
 # that Alpine cannot satisfy even with --with-deps. The AI-pipeline scraper uses it.
-FROM node:24-slim AS runtime
+FROM node:26-slim AS runtime
 ENV NODE_ENV=production
 WORKDIR /app/backend
 
